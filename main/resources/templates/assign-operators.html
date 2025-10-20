@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Operators</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; max-width: 800px; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-bottom: 20px; background-color: #f9f9f9; }
+        .card h2 { margin-top: 0; }
+        .operator-item { padding: 10px; margin: 8px 0; border: 1px solid #ddd; border-radius: 4px; background-color: white; }
+        .operator-item:hover { background-color: #f0f0f0; }
+        .operator-item input[type="checkbox"] { margin-right: 10px; transform: scale(1.2); }
+        .operator-name { font-weight: bold; }
+        .operator-department { color: #666; margin-left: 10px; }
+        .btn { padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-success { background-color: #4CAF50; color: white; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+        .info-row { margin: 10px 0; }
+        .info-label { font-weight: bold; display: inline-block; width: 150px; }
+    </style>
+</head>
+<body>
+<h1>Assign Operators to Request #<span th:text="${request.id}"></span></h1>
+
+<div class="card">
+    <h2>Request Information</h2>
+    <div class="info-row">
+        <span class="info-label">Client:</span>
+        <span th:text="${request.userName}"></span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Course:</span>
+        <span th:text="${request.course.name}"></span>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Select Operators</h2>
+    <form th:action="@{/request/{id}/assign(id=${request.id})}" method="post">
+        <div th:each="operator : ${operators}" class="operator-item">
+            <label>
+                <input type="checkbox" name="operatorIds" th:value="${operator.id}">
+                <span class="operator-name" th:text="${operator.fullName}"></span>
+                <span class="operator-department" th:text="'(' + ${operator.department} + ')'"></span>
+            </label>
+        </div>
+
+        <p th:if="${#lists.isEmpty(operators)}">No available operators.</p>
+
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-success">Assign</button>
+            <a th:href="@{/request/{id}(id=${request.id})}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
